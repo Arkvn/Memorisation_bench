@@ -1,0 +1,2704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Now Is the Winter — a memorisation bench</title>
+<meta name="description" content="A memorisation bench for verse: first-letter mode, progressive word blanking, a typed recall check, and line-by-line stacking on the pulse. Ships with Richard III's opening soliloquy and keeps your own texts in English, French or Russian.">
+<meta property="og:title" content="Now Is the Winter — a memorisation bench">
+<meta property="og:description" content="First letters, progressive blanking, a typed recall check and line-by-line stacking for verse you are learning by heart.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -moz-text-size-adjust: none;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+  hanging-punctuation: first last;
+  scroll-padding-top: var(--space-16);
+}
+
+body {
+  min-height: 100dvh;
+  line-height: 1.6;
+  font-family: var(--font-body, sans-serif);
+  font-size: var(--text-base);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+ul[role='list'],
+ol[role='list'] {
+  list-style: none;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+  line-height: 1.15;
+}
+
+p,
+li,
+figcaption {
+  text-wrap: pretty;
+  max-width: 72ch;
+}
+
+::selection {
+  background: oklch(from var(--color-primary) l c h / 0.25);
+  color: var(--color-text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+a,
+button,
+[role='button'],
+[role='link'],
+input,
+textarea,
+select {
+  transition:
+    color var(--transition-interactive),
+    background var(--transition-interactive),
+    border-color var(--transition-interactive),
+    box-shadow var(--transition-interactive);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ==========================================================================
+   Now Is the Winter — a memorisation bench for Richard III, I.i
+   Palette: warm paper, ink, and the oxblood of a stage manager's pencil.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --paper: #ece5d7;
+  --sheet: #faf7ef;
+  --sheet-2: #f5f0e3;
+  --ink: #1c1915;
+  --ink-soft: #3d3730;
+  --muted: #6b6357;
+  --faint: #a89e8d;
+
+  /* Lines */
+  --rule: rgba(28, 25, 21, 0.16);
+  --rule-soft: rgba(28, 25, 21, 0.085);
+  --rule-strong: rgba(28, 25, 21, 0.42);
+
+  /* Accent — oxblood pencil */
+  --accent: #8d1f18;
+  --accent-deep: #6b1712;
+  --accent-tint: rgba(141, 31, 24, 0.07);
+  --accent-line: rgba(141, 31, 24, 0.45);
+  --accent-margin: rgba(141, 31, 24, 0.26);
+
+  /* Functional */
+  --good: #2e5a35;
+  --good-line: rgba(46, 90, 53, 0.62);
+
+  /* Aliases used by base.css */
+  --color-bg: var(--paper);
+  --color-text: var(--ink);
+  --color-primary: var(--accent);
+  --color-surface: var(--sheet);
+
+  /* Type */
+  --font-display: 'Instrument Serif', 'Source Serif 4', 'Iowan Old Style', Georgia, serif;
+  --font-verse: 'Source Serif 4', 'Source Serif Pro', Georgia, serif;
+  --font-body: 'Satoshi', 'Inter', 'Helvetica Neue', sans-serif;
+
+  --text-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+  --text-sm: clamp(0.8125rem, 0.78rem + 0.2vw, 0.9063rem);
+  --text-base: clamp(0.9375rem, 0.9rem + 0.25vw, 1.0625rem);
+  --text-lg: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+  --text-xl: clamp(1.6rem, 1.3rem + 1.3vw, 2.25rem);
+  --text-verse: clamp(1.15rem, 1.02rem + 0.55vw, 1.45rem);
+
+  /* Space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  /* Radius & motion */
+  --radius-sm: 0.1875rem;
+  --radius-md: 0.3125rem;
+  --radius-lg: 0.5rem;
+  --transition-interactive: 160ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  --shell: 1180px;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  font-feature-settings: 'ss01' 1;
+}
+
+.shell {
+  max-width: var(--shell);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4.5vw, 3.5rem);
+  padding-bottom: var(--space-16);
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  color: var(--accent-deep);
+}
+
+.skip {
+  position: absolute;
+  left: var(--space-4);
+  top: -3rem;
+  z-index: 20;
+  padding: var(--space-2) var(--space-4);
+  background: var(--ink);
+  color: var(--sheet);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+
+.skip:focus-visible {
+  top: var(--space-3);
+  color: var(--sheet);
+}
+
+/* --------------------------------------------------------------------------
+   Masthead
+   -------------------------------------------------------------------------- */
+
+.masthead {
+  padding-block: clamp(2rem, 4.5vw, 3.75rem) clamp(1.5rem, 2.6vw, 2.25rem);
+}
+
+.masthead__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
+  margin-bottom: clamp(1.25rem, 2.4vw, 2rem);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--rule-soft);
+  max-width: none;
+}
+
+.kicker {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.kicker__sep {
+  color: var(--faint);
+  margin-inline: 0.15em;
+}
+
+.kicker--dim {
+  color: var(--faint);
+  letter-spacing: 0.12em;
+}
+
+.masthead h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-xl);
+  line-height: 1.04;
+  letter-spacing: -0.005em;
+  max-width: 24ch;
+  color: var(--ink);
+}
+
+.standfirst {
+  margin-top: var(--space-4);
+  max-width: 54ch;
+  font-size: var(--text-base);
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
+   Layout
+   -------------------------------------------------------------------------- */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 17.5rem;
+  gap: clamp(1.5rem, 3.4vw, 3.25rem);
+  align-items: start;
+}
+
+.bench {
+  min-width: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Mode switch
+   -------------------------------------------------------------------------- */
+
+.modes {
+  display: flex;
+  gap: clamp(1rem, 2vw, 1.75rem);
+  border-bottom: 1px solid var(--rule-soft);
+  margin-bottom: var(--space-4);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.modes::-webkit-scrollbar {
+  display: none;
+}
+
+.modes button {
+  position: relative;
+  padding: var(--space-3) 0;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+
+.modes button:hover {
+  color: var(--ink);
+}
+
+.modes button[aria-pressed='true'] {
+  color: var(--ink);
+}
+
+.modes button[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--accent);
+}
+
+/* --------------------------------------------------------------------------
+   Console
+   -------------------------------------------------------------------------- */
+
+.console {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.console__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 2.75rem;
+}
+
+.hint {
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 58ch;
+}
+
+.panel[hidden],
+[hidden] {
+  display: none !important;
+}
+
+.panel__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.count {
+  font-size: var(--text-xs);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+/* Buttons */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding: 0 var(--space-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.btn--primary {
+  background: var(--accent);
+  color: #fdf8ef;
+}
+
+.btn--primary:hover {
+  background: var(--accent-deep);
+  color: #fdf8ef;
+}
+
+.btn--ghost {
+  border-color: var(--rule);
+  color: var(--ink);
+  background: transparent;
+}
+
+.btn--ghost:hover {
+  border-color: var(--rule-strong);
+  background: rgba(28, 25, 21, 0.035);
+}
+
+.btn[aria-pressed='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--sheet);
+}
+
+.btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.btn:disabled:hover {
+  background: transparent;
+  border-color: var(--rule);
+  color: var(--ink);
+}
+
+.btn--primary:disabled:hover {
+  background: var(--accent);
+  color: #fdf8ef;
+}
+
+.linkbtn {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 0.3em;
+  padding: var(--space-2) 0;
+  text-align: left;
+}
+
+.linkbtn:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent-line);
+}
+
+.linkbtn[aria-pressed='true'] {
+  color: var(--ink);
+  text-decoration-color: var(--accent);
+}
+
+/* Segmented control */
+
+.segmented {
+  display: inline-flex;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--sheet-2);
+}
+
+.segmented button {
+  min-height: 2.75rem;
+  min-width: 3.4rem;
+  padding: 0 var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  border-left: 1px solid var(--rule-soft);
+}
+
+.segmented button:first-child {
+  border-left: 0;
+}
+
+.segmented button:hover {
+  color: var(--ink);
+  background: rgba(28, 25, 21, 0.04);
+}
+
+.segmented button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--sheet);
+}
+
+.segmented button[aria-pressed='true']:hover {
+  background: var(--ink);
+  color: var(--sheet);
+}
+
+/* Voice panel */
+
+.field {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.field > span {
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.field select {
+  min-height: 2.75rem;
+  min-width: 5rem;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  background: var(--sheet-2);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.stepper {
+  display: inline-flex;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.stepper button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  font-size: var(--text-base);
+  color: var(--muted);
+  border-left: 1px solid var(--rule-soft);
+}
+
+.stepper button:first-child {
+  border-left: 0;
+}
+
+.stepper button:hover {
+  color: var(--ink);
+  background: rgba(28, 25, 21, 0.04);
+}
+
+.readout {
+  margin-top: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--rule-soft);
+  border-radius: var(--radius-sm);
+  background: var(--sheet-2);
+}
+
+.readout__score {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--muted);
+  max-width: none;
+}
+
+.readout__score strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.readout__score .missed {
+  color: var(--accent-deep);
+}
+
+.readout__score .good {
+  color: var(--good);
+}
+
+.typing {
+  margin-top: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: flex-start;
+}
+
+.typing[hidden] {
+  display: none;
+}
+
+.typing label {
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.typing textarea {
+  width: 100%;
+  padding: var(--space-3);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  background: var(--sheet);
+  font-family: var(--font-verse);
+  font-size: var(--text-base);
+  line-height: 1.5;
+  resize: vertical;
+}
+
+/* --------------------------------------------------------------------------
+   The sheet
+   -------------------------------------------------------------------------- */
+
+.sheet {
+  position: relative;
+  background: var(--sheet);
+  border: 1px solid rgba(28, 25, 21, 0.1);
+  border-radius: var(--radius-md);
+  padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 2.4vw, 2rem);
+  box-shadow:
+    0 1px 1px rgba(60, 45, 20, 0.05),
+    0 26px 42px -38px rgba(60, 45, 20, 0.7);
+}
+
+.stage {
+  font-family: var(--font-verse);
+  font-style: italic;
+  font-size: var(--text-sm);
+  color: var(--muted);
+  margin-bottom: var(--space-5);
+  max-width: none;
+}
+
+.verse {
+  position: relative;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.verse::before {
+  content: '';
+  position: absolute;
+  left: 3.05rem;
+  top: 0.4em;
+  bottom: 0.5em;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--accent-margin) 4%,
+    var(--accent-margin) 96%,
+    transparent
+  );
+  pointer-events: none;
+}
+
+.ln {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  column-gap: 1.6rem;
+  align-items: baseline;
+  padding: 0.2rem 0.6rem 0.2rem 0;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.ln__num {
+  font-size: var(--text-xs);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  line-height: 2.15;
+  color: var(--muted);
+  user-select: none;
+}
+
+.ln__body {
+  min-width: 0;
+}
+
+.ln__text {
+  display: block;
+  padding-left: 1.15em;
+  text-indent: -1.15em;
+  font-family: var(--font-verse);
+  font-size: var(--text-verse);
+  line-height: 1.55;
+  color: var(--ink);
+  font-kerning: normal;
+  overflow-wrap: normal;
+  hyphens: none;
+}
+
+.ln.is-current {
+  background: var(--accent-tint);
+}
+
+.ln.is-current .ln__num {
+  color: var(--accent);
+}
+
+/* Hidden material ---------------------------------------------------------- */
+
+.mask {
+  color: transparent;
+  border-bottom: 1px dotted var(--accent-line);
+}
+
+.blank {
+  color: transparent;
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.is-peek .mask,
+.is-peek .blank {
+  color: inherit;
+  border-bottom-color: transparent;
+}
+
+.w--hit {
+  border-bottom: 2px solid var(--good-line);
+}
+
+.w--miss {
+  color: var(--accent-deep);
+  border-bottom: 2px solid var(--accent-line);
+  background: var(--accent-tint);
+}
+
+/* Beat grid ---------------------------------------------------------------- */
+
+.beats {
+  display: none;
+  gap: 0.72rem;
+  padding-top: var(--space-1);
+  padding-bottom: 0.1rem;
+}
+
+.show-beats .beats {
+  display: flex;
+}
+
+.beats .pair {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.2rem;
+}
+
+.beats i {
+  display: block;
+  width: 2px;
+  height: 4px;
+  background: var(--faint);
+  border-radius: 1px;
+}
+
+.beats b {
+  display: block;
+  width: 2px;
+  height: 10px;
+  background: var(--accent-line);
+  border-radius: 1px;
+}
+
+.source {
+  margin-top: var(--space-4);
+  font-size: var(--text-xs);
+  color: var(--muted);
+  line-height: 1.5;
+  max-width: 68ch;
+}
+
+/* --------------------------------------------------------------------------
+   Rail
+   -------------------------------------------------------------------------- */
+
+.rail {
+  position: sticky;
+  top: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.card {
+  background: rgba(250, 247, 239, 0.55);
+  border: 1px solid var(--rule-soft);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+}
+
+.card--quiet {
+  background: transparent;
+}
+
+.card__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.4rem;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+
+.card__note {
+  margin-top: var(--space-2);
+  font-size: var(--text-xs);
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 34ch;
+}
+
+.pulse {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.55rem;
+  height: 1.75rem;
+  margin-block: var(--space-4) var(--space-3);
+}
+
+.pair {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.25rem;
+}
+
+.beat {
+  display: block;
+  width: 3px;
+  height: 0.55rem;
+  background: var(--faint);
+  border-radius: 1px;
+  transition: background 90ms linear, transform 90ms linear;
+  transform-origin: bottom center;
+}
+
+.beat--strong {
+  height: 1.1rem;
+  background: var(--accent-line);
+}
+
+.beat.is-beating {
+  background: var(--accent);
+  transform: scaleY(1.28);
+}
+
+.beat--strong.is-beating {
+  background: var(--accent-deep);
+}
+
+.pulse__controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+
+.pulse__controls .btn {
+  width: 100%;
+}
+
+.pace {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+.pace input[type='range'] {
+  width: 100%;
+  accent-color: var(--accent);
+  height: 1.25rem;
+}
+
+.pace output {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  min-width: 2.2ch;
+  text-align: right;
+}
+
+.card .linkbtn {
+  margin-top: var(--space-3);
+  display: block;
+}
+
+.tally {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  max-width: none;
+}
+
+.tally #verifiedCount {
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+  line-height: 1;
+  color: var(--ink);
+  font-variant-numeric: lining-nums;
+}
+
+.tally__of {
+  font-size: var(--text-xs);
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+.bar {
+  margin-top: var(--space-2);
+  height: 2px;
+  background: var(--rule);
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  transition: width 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  font-size: var(--text-xs);
+  color: var(--muted);
+  line-height: 1.9;
+  max-width: none;
+  padding-left: var(--space-1);
+}
+
+.keys span {
+  white-space: nowrap;
+}
+
+kbd {
+  font-family: var(--font-body);
+  font-size: 0.95em;
+  font-weight: 500;
+  color: var(--ink-soft);
+  border: 1px solid var(--rule);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+  padding: 0.05em 0.35em;
+  background: var(--sheet);
+}
+
+.keys__sep {
+  color: var(--faint);
+  margin-inline: 0.15em;
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+
+.foot {
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--rule-soft);
+}
+
+.foot p {
+  font-size: var(--text-xs);
+  color: var(--muted);
+  max-width: none;
+}
+
+.noscript {
+  padding: var(--space-6);
+  font-size: var(--text-sm);
+  color: var(--accent-deep);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1000px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rail {
+    position: static;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+    align-items: start;
+  }
+
+  .keys {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 700px) {
+  .rail {
+    grid-template-columns: 1fr;
+  }
+
+  .console__bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+
+  .peek {
+    align-self: flex-start;
+  }
+
+  .panel__row {
+    gap: var(--space-2) var(--space-3);
+  }
+
+  .segmented {
+    width: 100%;
+  }
+
+  .segmented button {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .ln {
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+    column-gap: 0.75rem;
+  }
+
+  .verse::before {
+    display: none;
+  }
+
+  .ln__num {
+    line-height: 2.2;
+  }
+
+  .masthead h1 {
+    max-width: 18ch;
+  }
+
+  .masthead__meta {
+    gap: var(--space-1) var(--space-4);
+  }
+
+  .kicker--dim {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .sheet {
+    padding-inline: var(--space-3);
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   Library
+   -------------------------------------------------------------------------- */
+
+.library {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-bottom: var(--space-4);
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.library__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+}
+
+.library__label {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.library__head .btn {
+  min-height: 2.25rem;
+  padding: 0 var(--space-3);
+  font-size: var(--text-xs);
+}
+
+.library__head .linkbtn {
+  margin-left: auto;
+  padding: 0;
+}
+
+.library__note {
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 72ch;
+}
+
+.library__note:empty {
+  display: none;
+}
+
+/* The list of texts, each one a chip -------------------------------------- */
+
+.texts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.texts__btn {
+  max-width: min(24rem, 100%);
+  min-height: 2.25rem;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: transparent;
+  font-family: inherit;
+  font-size: var(--text-xs);
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+
+.texts__btn:hover {
+  color: var(--ink);
+  border-color: var(--rule-strong);
+}
+
+.texts__btn[aria-pressed='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--sheet);
+}
+
+/* Stanza breaks inside a text ---------------------------------------------- */
+
+.ln--brk {
+  margin-top: 0.85rem;
+}
+
+/* --------------------------------------------------------------------------
+   Paste a text
+   -------------------------------------------------------------------------- */
+
+.paste {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: clamp(1.1rem, 2.5vw, 1.6rem);
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  background: var(--sheet);
+}
+
+.paste[hidden] {
+  display: none;
+}
+
+.paste__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.65rem;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+}
+
+.paste__note {
+  margin-top: calc(var(--space-3) * -1);
+  font-size: var(--text-xs);
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 62ch;
+}
+
+.paste__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 9rem;
+  gap: var(--space-3);
+}
+
+.paste__error {
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--accent-deep);
+}
+
+.paste__error[hidden] {
+  display: none;
+}
+
+.paste__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.fld {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.fld__label {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.fld__opt {
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--faint);
+}
+
+.fld input,
+.fld select,
+.fld textarea {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  color: var(--ink);
+}
+
+.fld textarea {
+  min-height: 9rem;
+  font-family: var(--font-verse);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.fld input:focus-visible,
+.fld select:focus-visible,
+.fld textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+@media (max-width: 700px) {
+  .library__head .linkbtn {
+    margin-left: 0;
+    flex-basis: 100%;
+  }
+
+  .paste__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .paste__actions {
+    flex-direction: column-reverse;
+  }
+
+  .paste__actions .btn {
+    width: 100%;
+  }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#bench">Skip to the drill</a>
+
+<div class="shell">
+  <header class="masthead">
+    <p class="masthead__meta">
+      <span class="kicker" id="kickerMain">Shakespeare <span class="kicker__sep">·</span> Richard III <span class="kicker__sep">·</span> Act I, Scene i</span>
+      <span class="kicker kicker--dim" id="kickerMeta">41 lines · iambic pentameter</span>
+    </p>
+    <h1 id="title">Now is the winter of our discontent</h1>
+    <p class="standfirst" id="standfirst">Gloucester’s opening soliloquy, stripped to initials, blanked in stages, checked from memory, and stacked line by line on the iambic pulse.</p>
+  </header>
+
+  <div class="library">
+    <div class="library__head">
+      <span class="library__label" id="textsLabel">Texts</span>
+      <button type="button" class="btn btn--ghost" id="addTextBtn" aria-expanded="false" aria-controls="pastePanel">Paste a text</button>
+      <button type="button" class="btn btn--ghost" id="loadTextsBtn">Load texts</button>
+      <input type="file" id="loadInput" accept=".html,.htm,.txt,text/html,text/plain" hidden>
+      <button type="button" class="linkbtn" id="downloadBtn">Save page with texts</button>
+    </div>
+    <ul class="texts" id="textList" aria-labelledby="textsLabel"></ul>
+    <p class="library__note" id="libraryNote" aria-live="polite"></p>
+  </div>
+
+  <section class="paste" id="pastePanel" hidden aria-labelledby="pasteTitle">
+    <h2 class="paste__title" id="pasteTitle">Paste a text</h2>
+    <p class="paste__note">One line per verse line; a blank line sets a stanza break. Leave the title empty and the first line names the text.</p>
+    <div class="paste__grid">
+      <label class="fld">
+        <span class="fld__label">Title</span>
+        <input id="newTitle" type="text" maxlength="90" autocomplete="off">
+      </label>
+      <label class="fld">
+        <span class="fld__label">Author <span class="fld__opt">optional</span></span>
+        <input id="newAuthor" type="text" maxlength="70" autocomplete="off">
+      </label>
+      <label class="fld">
+        <span class="fld__label">Language</span>
+        <select id="newLang">
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+          <option value="ru">Русский</option>
+        </select>
+      </label>
+    </div>
+    <label class="fld">
+      <span class="fld__label">Lines</span>
+      <textarea id="newLines" rows="8" spellcheck="false"></textarea>
+    </label>
+    <p class="paste__error" id="pasteError" role="alert" hidden></p>
+    <div class="paste__actions">
+      <button type="button" class="btn btn--primary" id="saveTextBtn">Add to the list</button>
+      <button type="button" class="btn btn--ghost" id="cancelTextBtn">Close</button>
+    </div>
+  </section>
+
+  <main id="bench" class="layout">
+    <section class="bench" aria-label="Memory drill">
+      <div class="modes" role="group" aria-label="Drill mode">
+        <button type="button" data-mode="read" aria-pressed="true">Read</button>
+        <button type="button" data-mode="initials" aria-pressed="false">First letter</button>
+        <button type="button" data-mode="blank" aria-pressed="false">Blanking</button>
+        <button type="button" data-mode="recall" aria-pressed="false">Recall</button>
+        <button type="button" data-mode="stack" aria-pressed="false">Stack</button>
+      </div>
+
+      <div class="console">
+        <div class="console__bar">
+          <p class="hint" id="hint">The whole text, as printed. Tap a line to set your drill line.</p>
+          <button type="button" class="btn btn--ghost peek" id="peekBtn" aria-pressed="false" hidden>Show the whole text</button>
+        </div>
+
+        <div class="panel" data-panel="blank" hidden>
+          <div class="panel__row">
+            <div class="segmented" role="group" aria-label="Share of words to hide">
+              <button type="button" data-level="25" aria-pressed="false">25%</button>
+              <button type="button" data-level="50" aria-pressed="true">50%</button>
+              <button type="button" data-level="75" aria-pressed="false">75%</button>
+              <button type="button" data-level="100" aria-pressed="false">100%</button>
+            </div>
+            <button type="button" class="btn btn--ghost" id="reshuffleBtn">Deal again</button>
+            <p class="count" id="blankCount" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="panel" data-panel="recall" hidden>
+          <div class="panel__row">
+            <label class="field">
+              <span>Line</span>
+              <select id="lineSelect"></select>
+            </label>
+            <div class="stepper">
+              <button type="button" id="prevLine" aria-label="Previous line">←</button>
+              <button type="button" id="nextLine" aria-label="Next line">→</button>
+            </div>
+            <button type="button" class="btn btn--primary" id="checkTypedBtn">Check my line</button>
+          </div>
+          <div class="typing" id="typing">
+            <label for="typed">Type the line from memory</label>
+            <textarea id="typed" rows="2" spellcheck="false" placeholder="Type the line, then check it."></textarea>
+          </div>
+          <div class="readout">
+            <p class="readout__score" id="score" aria-live="polite">Nothing checked yet.</p>
+          </div>
+        </div>
+
+        <div class="panel" data-panel="stack" hidden>
+          <div class="panel__row">
+            <button type="button" class="btn btn--primary" id="addLineBtn">Add a line</button>
+            <button type="button" class="btn btn--ghost" id="resetStackBtn">Start over</button>
+            <p class="count"><span id="stackCount">1</span> of <span id="stackTotal">41</span> lines stacked</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet" id="sheet">
+        <p class="stage" id="stageLine">Enter GLOUCESTER, solus</p>
+        <ol class="verse" id="verse"></ol>
+      </div>
+
+      <p class="source" id="sourceLine">Text of <em>Richard III</em>, Act 1, Scene 1, from the <a href="https://shakespeare.mit.edu/richardiii/richardiii.1.1.html" target="_blank" rel="noopener noreferrer">MIT Shakespeare edition</a>. Line numbers follow that edition.</p>
+    </section>
+
+    <aside class="rail" aria-label="Pulse and progress">
+      <section class="card">
+        <h2 class="card__title">The pulse</h2>
+        <p class="card__note" id="pulseNote">Ten syllables to the line, five iambs: weak, strong. One syllable to a beat, and the line rides the grid.</p>
+        <div class="pulse" id="pulseMarks" aria-hidden="true">
+          <span class="pair"><span class="beat"></span><span class="beat beat--strong"></span></span>
+          <span class="pair"><span class="beat"></span><span class="beat beat--strong"></span></span>
+          <span class="pair"><span class="beat"></span><span class="beat beat--strong"></span></span>
+          <span class="pair"><span class="beat"></span><span class="beat beat--strong"></span></span>
+          <span class="pair"><span class="beat"></span><span class="beat beat--strong"></span></span>
+        </div>
+        <div class="pulse__controls">
+          <button type="button" class="btn btn--ghost" id="pulseBtn" aria-pressed="false">
+            <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.4v9.2l8-4.6z" fill="currentColor"/></svg>
+            <span id="pulseLabel">Start pulse</span>
+          </button>
+          <label class="pace">
+            <span>Pace</span>
+            <input type="range" id="paceRange" min="200" max="420" step="10" value="320">
+            <output id="paceOut" for="paceRange">320</output>
+          </label>
+        </div>
+        <button type="button" class="linkbtn" id="gridBtn" aria-pressed="false">Show the beat grid</button>
+      </section>
+
+      <section class="card card--quiet">
+        <h2 class="card__title">Lines confirmed</h2>
+        <p class="tally"><span id="verifiedCount">0</span><span class="tally__of">of <span id="verifiedTotal">41</span></span></p>
+        <div class="bar" aria-hidden="true"><i id="verifiedBar"></i></div>
+        <p class="card__note">A line counts once the recall check lands nine words in ten.</p>
+      </section>
+
+      <p class="keys"><span><kbd>1</kbd>–<kbd>5</kbd> modes</span><span><kbd>P</kbd> peek</span><span><kbd>N</kbd> add line</span><span><kbd>R</kbd> deal again</span></p>
+    </aside>
+  </main>
+
+  <footer class="foot">
+    <p>Everything runs inside this file — no server, no account. Pasted texts join the list above for this tab. Save page with texts writes them into a copy of this file, which opens with them already in the list; Load texts pulls the texts back out of such a copy, or out of a plain text file with <code>###</code> headers.</p>
+  </footer>
+</div>
+
+<noscript><p class="noscript">This drill needs JavaScript to hide letters and check your lines.</p></noscript>
+
+<!-- Texts you have added. To paste one by hand, add a block like
+     ### Title | Author | fr
+     first line
+     second line
+     and repeat the header for each text. The bench reads this block on load. -->
+<script type="text/plain" id="textData">
+</script>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------------
+     The library. One text ships with the bench — Richard III, Act I, Scene i,
+     lines 1-41, following the MIT Shakespeare edition. Readers can add their
+     own texts in English, French or Russian.
+     ------------------------------------------------------------------------ */
+
+  var RICHARD_LINES = [
+    'Now is the winter of our discontent',
+    'Made glorious summer by this sun of York;',
+    'And all the clouds that lour’d upon our house',
+    'In the deep bosom of the ocean buried.',
+    'Now are our brows bound with victorious wreaths;',
+    'Our bruised arms hung up for monuments;',
+    'Our stern alarums changed to merry meetings,',
+    'Our dreadful marches to delightful measures.',
+    'Grim-visaged war hath smooth’d his wrinkled front;',
+    'And now, instead of mounting barbed steeds',
+    'To fright the souls of fearful adversaries,',
+    'He capers nimbly in a lady’s chamber',
+    'To the lascivious pleasing of a lute.',
+    'But I, that am not shaped for sportive tricks,',
+    'Nor made to court an amorous looking-glass;',
+    'I, that am rudely stamp’d, and want love’s majesty',
+    'To strut before a wanton ambling nymph;',
+    'I, that am curtail’d of this fair proportion,',
+    'Cheated of feature by dissembling nature,',
+    'Deformed, unfinish’d, sent before my time',
+    'Into this breathing world, scarce half made up,',
+    'And that so lamely and unfashionable',
+    'That dogs bark at me as I halt by them;',
+    'Why, I, in this weak piping time of peace,',
+    'Have no delight to pass away the time,',
+    'Unless to spy my shadow in the sun',
+    'And descant on mine own deformity:',
+    'And therefore, since I cannot prove a lover,',
+    'To entertain these fair well-spoken days,',
+    'I am determined to prove a villain',
+    'And hate the idle pleasures of these days.',
+    'Plots have I laid, inductions dangerous,',
+    'By drunken prophecies, libels and dreams,',
+    'To set my brother Clarence and the king',
+    'In deadly hate the one against the other:',
+    'And if King Edward be as true and just',
+    'As I am subtle, false and treacherous,',
+    'This day should Clarence closely be mew’d up,',
+    'About a prophecy, which says that ‘G’',
+    'Of Edward’s heirs the murderer shall be.',
+    'Dive, thoughts, down to my soul: here Clarence comes.'
+  ];
+
+  var LANGS = {
+    en: { label: 'English', tag: 'en-GB' },
+    fr: { label: 'Français', tag: 'fr-FR' },
+    ru: { label: 'Русский', tag: 'ru-RU' }
+  };
+
+  var LIBRARY = [
+    {
+      id: 'richard-iii',
+      builtIn: true,
+      title: 'Now is the winter of our discontent',
+      menu: 'Richard III — the opening soliloquy',
+      author: 'Shakespeare',
+      work: 'Richard III',
+      section: 'Act I, Scene i',
+      lang: 'en',
+      stage: 'Enter GLOUCESTER, solus',
+      meter: 'iambic pentameter',
+      standfirst: 'Gloucester’s opening soliloquy, stripped to initials, blanked in stages, checked from memory, and stacked line by line on the iambic pulse.',
+      pulseNote: 'Ten syllables to the line, five iambs: weak, strong. One syllable to a beat, and the line rides the grid.',
+      lines: RICHARD_LINES
+    }
+  ];
+
+  var DEFAULT_STANDFIRST = 'Your text, stripped to initials, blanked in stages, checked from memory, and stacked line by line.';
+  var DEFAULT_PULSE_NOTE = 'One syllable to a beat. Set the pace to the line you are learning and the grid marks the bar.';
+
+  var TOKEN_RE = /[\p{L}\p{N}]+(?:['\u2019][\p{L}\p{N}]+)*|[^\p{L}\p{N}]+/gu;
+  var WORD_START = /[\p{L}\p{N}]/u;
+
+  function compileText(text) {
+    var out = [];
+    var brk = false;
+    text.lines.forEach(function (raw) {
+      var line = String(raw).replace(/\s+$/, '');
+      if (!line.trim()) {
+        brk = out.length > 0;
+        return;
+      }
+      var tokens = [];
+      var re = new RegExp(TOKEN_RE.source, 'gu');
+      var m;
+      var wi = 0;
+      while ((m = re.exec(line)) !== null) {
+        var isWord = WORD_START.test(m[0].charAt(0));
+        tokens.push({ text: m[0], word: isWord, wi: isWord ? wi++ : -1 });
+      }
+      out.push({ n: out.length + 1, text: line.trim(), tokens: tokens, wordCount: wi, brk: brk });
+      brk = false;
+    });
+    return { text: text, lines: out, total: out.length };
+  }
+
+  var CURRENT = compileText(LIBRARY[0]);
+  var verifiedByText = {};
+
+  function curVerified() {
+    var id = CURRENT.text.id;
+    if (!verifiedByText[id]) verifiedByText[id] = new Set();
+    return verifiedByText[id];
+  }
+
+  /* ------------------------------------------------------------------------
+     State
+     ------------------------------------------------------------------------ */
+
+  var state = {
+    mode: 'read',
+    level: 50,
+    seed: 20261230,
+    stack: 1,
+    line: 1,
+    peek: false,
+    recallResult: null,
+    gridTouched: false
+  };
+
+  var HINTS = {
+    read: 'The whole text, as printed. Tap a line to set your drill line.',
+    initials: 'Punctuation and the first letter of every word — the skeleton actors work from.',
+    blank: 'Whole words fall away in stages. Deal again reshuffles which ones.',
+    recall: 'Type the highlighted line from memory and the check marks every word you land.',
+    stack: 'Build from line one. The newest line stays printed; everything before it goes to initials.'
+  };
+
+  var MODES = ['read', 'initials', 'blank', 'recall', 'stack'];
+
+  /* ------------------------------------------------------------------------
+     Elements
+     ------------------------------------------------------------------------ */
+
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+
+  var verse = $('#verse');
+  var sheet = $('#sheet');
+  var hint = $('#hint');
+  var peekBtn = $('#peekBtn');
+  var modeBtns = Array.prototype.slice.call(document.querySelectorAll('.modes button'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  var levelBtns = Array.prototype.slice.call(document.querySelectorAll('.segmented button'));
+  var blankCount = $('#blankCount');
+  var reshuffleBtn = $('#reshuffleBtn');
+
+  var lineSelect = $('#lineSelect');
+  var prevLineBtn = $('#prevLine');
+  var nextLineBtn = $('#nextLine');
+  var typedInput = $('#typed');
+  var checkTypedBtn = $('#checkTypedBtn');
+  var scoreEl = $('#score');
+
+  var addLineBtn = $('#addLineBtn');
+  var resetStackBtn = $('#resetStackBtn');
+  var stackCount = $('#stackCount');
+
+  var pulseBtn = $('#pulseBtn');
+  var pulseLabel = $('#pulseLabel');
+  var paceRange = $('#paceRange');
+  var paceOut = $('#paceOut');
+  var gridBtn = $('#gridBtn');
+  var beatEls = Array.prototype.slice.call(document.querySelectorAll('#pulseMarks .beat'));
+
+  var verifiedCount = $('#verifiedCount');
+  var verifiedBar = $('#verifiedBar');
+
+  /* ------------------------------------------------------------------------
+     Helpers
+     ------------------------------------------------------------------------ */
+
+  function hash2(a, b) {
+    var h = (a ^ Math.imul(b, 2654435761)) >>> 0;
+    h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0;
+    h = Math.imul(h ^ (h >>> 13), 3266489909) >>> 0;
+    return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+  }
+
+  function isHiddenWord(line, tok) {
+    return hash2(state.seed, line.n * 1000 + tok.wi) < state.level / 100;
+  }
+
+  function canPeek() {
+    return state.mode === 'initials' || state.mode === 'blank' || state.mode === 'stack';
+  }
+
+  function setPeek(on) {
+    if (!canPeek()) on = false;
+    state.peek = on;
+    sheet.classList.toggle('is-peek', on);
+    peekBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    peekBtn.textContent = on ? 'Hide the text' : 'Show the whole text';
+  }
+
+  /* ------------------------------------------------------------------------
+     Rendering
+     ------------------------------------------------------------------------ */
+
+  function beatsFragment() {
+    var wrap = document.createElement('span');
+    wrap.className = 'beats';
+    wrap.setAttribute('aria-hidden', 'true');
+    for (var f = 0; f < 5; f++) {
+      var pair = document.createElement('span');
+      pair.className = 'pair';
+      var weak = document.createElement('i');
+      var strong = document.createElement('b');
+      pair.appendChild(weak);
+      pair.appendChild(strong);
+      wrap.appendChild(pair);
+    }
+    return wrap;
+  }
+
+  function lineFragment(line, index, count) {
+    var frag = document.createDocumentFragment();
+    var kind = 'full';
+    if (state.mode === 'initials') kind = 'initials';
+    else if (state.mode === 'blank') kind = 'blank';
+    else if (state.mode === 'stack') kind = index === count - 1 ? 'full' : 'initials';
+
+    var hl = null;
+    if (state.mode === 'recall' && state.recallResult && state.recallResult.line === line.n) {
+      hl = state.recallResult;
+    }
+
+    line.tokens.forEach(function (tok) {
+      if (!tok.word) {
+        frag.appendChild(document.createTextNode(tok.text));
+        return;
+      }
+
+      if (kind === 'full') {
+        if (hl) {
+          var span = document.createElement('span');
+          span.className = hl.matched.has(tok.wi) ? 'w--hit' : 'w--miss';
+          span.textContent = tok.text;
+          frag.appendChild(span);
+        } else {
+          frag.appendChild(document.createTextNode(tok.text));
+        }
+        return;
+      }
+
+      if (kind === 'initials') {
+        var lead = document.createElement('span');
+        lead.textContent = tok.text.charAt(0);
+        frag.appendChild(lead);
+        var rest = tok.text.slice(1);
+        if (rest) {
+          var mask = document.createElement('span');
+          mask.className = 'mask';
+          mask.textContent = rest;
+          frag.appendChild(mask);
+        }
+        return;
+      }
+
+      if (isHiddenWord(line, tok)) {
+        var blank = document.createElement('span');
+        blank.className = 'blank';
+        blank.textContent = tok.text;
+        frag.appendChild(blank);
+      } else {
+        frag.appendChild(document.createTextNode(tok.text));
+      }
+    });
+
+    return frag;
+  }
+
+  function renderVerse() {
+    var count = state.mode === 'stack' ? state.stack : CURRENT.lines.length;
+    var frag = document.createDocumentFragment();
+
+    for (var i = 0; i < count; i++) {
+      var line = CURRENT.lines[i];
+      var li = document.createElement('li');
+      li.className = 'ln' + (line.brk ? ' ln--brk' : '') + (line.n === state.line ? ' is-current' : '');
+      li.dataset.line = String(line.n);
+
+      var num = document.createElement('span');
+      num.className = 'ln__num';
+      num.textContent = line.n;
+
+      var body = document.createElement('span');
+      body.className = 'ln__body';
+
+      var text = document.createElement('span');
+      text.className = 'ln__text';
+      text.appendChild(lineFragment(line, i, count));
+
+      body.appendChild(text);
+      body.appendChild(beatsFragment());
+      li.appendChild(num);
+      li.appendChild(body);
+      frag.appendChild(li);
+    }
+
+    verse.replaceChildren(frag);
+
+    if (state.mode === 'blank') updateBlankCount();
+    if (state.mode === 'stack') stackCount.textContent = state.stack;
+  }
+
+  function updateBlankCount() {
+    var hidden = 0;
+    var total = 0;
+    CURRENT.lines.forEach(function (line) {
+      line.tokens.forEach(function (tok) {
+        if (!tok.word) return;
+        total++;
+        if (isHiddenWord(line, tok)) hidden++;
+      });
+    });
+    blankCount.textContent = hidden === total
+      ? 'every word hidden'
+      : hidden + ' of ' + total + ' words hidden';
+  }
+
+  function updateProgress() {
+    var done = curVerified().size;
+    verifiedCount.textContent = done;
+    verifiedBar.style.width = (CURRENT.total ? (done / CURRENT.total) * 100 : 0) + '%';
+  }
+
+  function scrollToLine() {
+    var el = verse.querySelector('.ln[data-line="' + state.line + '"]');
+    if (!el) return;
+    var rect = el.getBoundingClientRect();
+    if (rect.top >= 72 && rect.bottom <= window.innerHeight - 72) return;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+  }
+
+  function setLine(n, scroll) {
+    state.line = Math.min(CURRENT.total, Math.max(1, n));
+    lineSelect.value = String(state.line);
+    renderVerse();
+    if (scroll) scrollToLine();
+  }
+
+  /* ------------------------------------------------------------------------
+     Modes
+     ------------------------------------------------------------------------ */
+
+  function setMode(mode) {
+    if (MODES.indexOf(mode) === -1) return;
+    state.mode = mode;
+
+    modeBtns.forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.dataset.mode === mode ? 'true' : 'false');
+    });
+
+    panels.forEach(function (panel) {
+      panel.hidden = panel.dataset.panel !== mode;
+    });
+
+    hint.textContent = HINTS[mode];
+    peekBtn.hidden = !canPeek();
+    if (!canPeek()) setPeek(false);
+
+    if (mode === 'stack' && !state.gridTouched) {
+      setGrid(true);
+    }
+
+    renderVerse();
+  }
+
+  modeBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () { setMode(btn.dataset.mode); });
+  });
+
+  /* ------------------------------------------------------------------------
+     Blanking
+     ------------------------------------------------------------------------ */
+
+  levelBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.level = parseInt(btn.dataset.level, 10);
+      levelBtns.forEach(function (b) {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      renderVerse();
+    });
+  });
+
+  reshuffleBtn.addEventListener('click', function () {
+    state.seed = Math.floor(Math.random() * 2147483647) + 1;
+    renderVerse();
+  });
+
+  /* ------------------------------------------------------------------------
+     Peek
+     ------------------------------------------------------------------------ */
+
+  peekBtn.addEventListener('click', function () { setPeek(!state.peek); });
+
+  /* ------------------------------------------------------------------------
+     Stack drill
+     ------------------------------------------------------------------------ */
+
+  addLineBtn.addEventListener('click', function () {
+    if (state.stack >= CURRENT.total) return;
+    state.stack++;
+    renderVerse();
+    var last = verse.lastElementChild;
+    if (last) {
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      last.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+    }
+    syncStackControls();
+  });
+
+  resetStackBtn.addEventListener('click', function () {
+    state.stack = 1;
+    renderVerse();
+    syncStackControls();
+  });
+
+  function syncStackControls() {
+    addLineBtn.disabled = state.stack >= CURRENT.total;
+    addLineBtn.textContent = state.stack >= CURRENT.total ? 'Whole text stacked' : 'Add a line';
+    stackCount.textContent = state.stack;
+  }
+
+  /* ------------------------------------------------------------------------
+     Line selection
+     ------------------------------------------------------------------------ */
+
+  populateLineSelect();
+
+  verse.addEventListener('click', function (e) {
+    var li = e.target.closest('.ln');
+    if (!li) return;
+    setLine(parseInt(li.dataset.line, 10), false);
+  });
+
+  lineSelect.addEventListener('change', function () {
+    setLine(parseInt(lineSelect.value, 10), true);
+  });
+
+  prevLineBtn.addEventListener('click', function () { setLine(state.line - 1, true); });
+  nextLineBtn.addEventListener('click', function () { setLine(state.line + 1, true); });
+
+  /* ------------------------------------------------------------------------
+     Recall check
+     ------------------------------------------------------------------------ */
+
+  function words(text) {
+    return text
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/['\u2019\u02bc]/g, '')
+      .replace(/[-\u2010-\u2015]/g, ' ')
+      .split(/[^\p{L}\p{N}]+/u)
+      .filter(Boolean);
+  }
+
+  function lev(a, b) {
+    var m = a.length;
+    var n = b.length;
+    if (!m) return n;
+    if (!n) return m;
+    var prev = new Array(n + 1);
+    var cur = new Array(n + 1);
+    var i;
+    var j;
+    for (j = 0; j <= n; j++) prev[j] = j;
+    for (i = 1; i <= m; i++) {
+      cur[0] = i;
+      for (j = 1; j <= n; j++) {
+        cur[j] = Math.min(
+          prev[j] + 1,
+          cur[j - 1] + 1,
+          prev[j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1)
+        );
+      }
+      var swap = prev; prev = cur; cur = swap;
+    }
+    return prev[n];
+  }
+
+  function similar(a, b) {
+    if (a === b) return true;
+    var la = a.length;
+    var lb = b.length;
+    if (Math.abs(la - lb) > 2) return false;
+    var max = Math.max(la, lb);
+    var d = lev(a, b);
+    if (max >= 7) return d <= 2;
+    if (max >= 4) return d <= 1;
+    return false;
+  }
+
+  function align(a, b) {
+    var m = a.length;
+    var n = b.length;
+    var dp = [];
+    var i;
+    var j;
+    for (i = 0; i <= m; i++) dp.push(new Int16Array(n + 1));
+    for (i = m - 1; i >= 0; i--) {
+      for (j = n - 1; j >= 0; j--) {
+        dp[i][j] = similar(a[i], b[j])
+          ? dp[i + 1][j + 1] + 1
+          : Math.max(dp[i + 1][j], dp[i][j + 1]);
+      }
+    }
+    var pairs = [];
+    i = 0; j = 0;
+    while (i < m && j < n) {
+      if (similar(a[i], b[j]) && dp[i][j] === dp[i + 1][j + 1] + 1) {
+        pairs.push([i, j]);
+        i++; j++;
+      } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+        i++;
+      } else {
+        j++;
+      }
+    }
+    return pairs;
+  }
+
+  function evaluate(text) {
+    var line = CURRENT.lines[state.line - 1];
+    var spoken = line.tokens.filter(function (t) { return t.word; });
+    var units = [];
+    spoken.forEach(function (t) {
+      words(t.text).forEach(function (u) { units.push({ u: u, wi: t.wi }); });
+    });
+    var targetWords = units.map(function (x) { return x.u; });
+    var heard = words(text);
+    var pairs = align(targetWords, heard);
+    var matchedW = new Set();
+    pairs.forEach(function (p) { matchedW.add(units[p[0]].wi); });
+    var missed = [];
+    var seen = {};
+    spoken.forEach(function (t) {
+      if (matchedW.has(t.wi) || seen[t.wi]) return;
+      seen[t.wi] = true;
+      missed.push(t.text);
+    });
+
+    var total = targetWords.length;
+    var score = total ? pairs.length / total : 0;
+    var extra = heard.length - pairs.length;
+    if (extra < 0) extra = 0;
+
+    state.recallResult = { line: line.n, matched: matchedW };
+    renderVerse();
+
+    scoreEl.textContent = '';
+    var strong = document.createElement('strong');
+    strong.textContent = pairs.length + ' of ' + total + ' words';
+    scoreEl.appendChild(strong);
+    scoreEl.appendChild(document.createTextNode(' matched — ' + Math.round(score * 100) + '%.'));
+
+    if (missed.length) {
+      var missSpan = document.createElement('span');
+      missSpan.className = 'missed';
+      missSpan.textContent = ' Missed: ' + missed.join(', ') + '.';
+      scoreEl.appendChild(missSpan);
+    } else if (total) {
+      var okSpan = document.createElement('span');
+      okSpan.className = 'good';
+      okSpan.textContent = ' Nothing missed.';
+      scoreEl.appendChild(okSpan);
+    }
+
+    if (extra > 0) {
+      scoreEl.appendChild(document.createTextNode(' ' + extra + (extra === 1 ? ' extra word' : ' extra words') + ' heard.'));
+    }
+
+    if (score >= 0.9) {
+      curVerified().add(line.n);
+      updateProgress();
+      var confirmed = document.createElement('span');
+      confirmed.className = 'good';
+      confirmed.textContent = ' Line confirmed.';
+      scoreEl.appendChild(confirmed);
+    }
+
+    scrollToLine();
+  }
+
+  function checkTyped() {
+    var value = typedInput.value.trim();
+    if (!value) {
+      scoreEl.textContent = 'Type the line first, then check it.';
+      typedInput.focus();
+      return;
+    }
+    evaluate(value);
+  }
+
+  checkTypedBtn.addEventListener('click', checkTyped);
+
+  typedInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
+      e.preventDefault();
+      checkTyped();
+    }
+  });
+
+  /* ------------------------------------------------------------------------
+     The pulse — iambic beat
+     ------------------------------------------------------------------------ */
+
+  var audioCtx = null;
+  var playing = false;
+  var schedTimer = null;
+  var rafId = null;
+  var nextTime = 0;
+  var beatIdx = 0;
+  var queue = [];
+  var bpm = 320;
+
+  function ensureAudio() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+
+  function click(time, strong) {
+    var osc = audioCtx.createOscillator();
+    var gain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.value = strong ? 1180 : 840;
+    gain.gain.setValueAtTime(0, time);
+    gain.gain.linearRampToValueAtTime(strong ? 0.11 : 0.055, time + 0.005);
+    gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.1);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(time);
+    osc.stop(time + 0.12);
+  }
+
+  function schedule() {
+    var horizon = audioCtx.currentTime + 0.15;
+    while (nextTime < horizon) {
+      var strong = beatIdx % 2 === 1;
+      click(nextTime, strong);
+      queue.push({ time: nextTime, idx: beatIdx });
+      nextTime += 60 / bpm;
+      beatIdx = (beatIdx + 1) % 10;
+    }
+    schedTimer = window.setTimeout(schedule, 30);
+  }
+
+  function paintFrame() {
+    var now = audioCtx.currentTime;
+    while (queue.length && queue[0].time <= now) {
+      var q = queue.shift();
+      paintBeat(q.idx);
+    }
+    rafId = window.requestAnimationFrame(paintFrame);
+  }
+
+  function paintBeat(idx) {
+    beatEls.forEach(function (el, i) {
+      el.classList.toggle('is-beating', i === idx);
+    });
+  }
+
+  function clearBeats() {
+    beatEls.forEach(function (el) { el.classList.remove('is-beating'); });
+  }
+
+  function startPulse() {
+    if (!ensureAudio()) return;
+    playing = true;
+    beatIdx = 0;
+    queue = [];
+    nextTime = audioCtx.currentTime + 0.08;
+    pulseBtn.setAttribute('aria-pressed', 'true');
+    pulseLabel.textContent = 'Stop pulse';
+    schedule();
+    rafId = window.requestAnimationFrame(paintFrame);
+  }
+
+  function stopPulse() {
+    playing = false;
+    window.clearTimeout(schedTimer);
+    if (rafId) window.cancelAnimationFrame(rafId);
+    rafId = null;
+    queue = [];
+    clearBeats();
+    pulseBtn.setAttribute('aria-pressed', 'false');
+    pulseLabel.textContent = 'Start pulse';
+  }
+
+  pulseBtn.addEventListener('click', function () {
+    if (playing) stopPulse(); else startPulse();
+  });
+
+  paceRange.addEventListener('input', function () {
+    bpm = parseInt(paceRange.value, 10);
+    paceOut.textContent = String(bpm);
+  });
+
+  function setGrid(on) {
+    state.gridTouched = true;
+    sheet.classList.toggle('show-beats', on);
+    gridBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    gridBtn.textContent = on ? 'Hide the beat grid' : 'Show the beat grid';
+  }
+
+  gridBtn.addEventListener('click', function () {
+    setGrid(gridBtn.getAttribute('aria-pressed') !== 'true');
+  });
+
+  /* ------------------------------------------------------------------------
+     Keyboard
+     ------------------------------------------------------------------------ */
+
+  function typingTarget(el) {
+    return el && el.matches && el.matches('input, textarea, select');
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (typingTarget(e.target)) return;
+
+    var key = e.key.toLowerCase();
+
+    if (key === 'p' && canPeek()) {
+      e.preventDefault();
+      setPeek(!state.peek);
+      return;
+    }
+
+    if (key >= '1' && key <= '5') {
+      setMode(MODES[parseInt(key, 10) - 1]);
+      return;
+    }
+
+    if (key === 'n' && state.mode === 'stack') {
+      addLineBtn.click();
+      return;
+    }
+
+    if (key === 'r' && state.mode === 'blank') {
+      reshuffleBtn.click();
+      return;
+    }
+
+    if (key === 'escape') {
+      setPeek(false);
+    }
+  });
+
+  /* ------------------------------------------------------------------------
+     The library — picking a text, pasting one, and keeping a history
+     ------------------------------------------------------------------------ */
+
+  var kickerMain = $('#kickerMain');
+  var kickerMeta = $('#kickerMeta');
+  var titleEl = $('#title');
+  var standfirstEl = $('#standfirst');
+  var stageLine = $('#stageLine');
+  var sourceEl = $('#sourceLine');
+  var pulseNote = $('#pulseNote');
+  var stackTotalEl = $('#stackTotal');
+  var verifiedTotalEl = $('#verifiedTotal');
+
+  var textList = $('#textList');
+  var addTextBtn = $('#addTextBtn');
+  var loadTextsBtn = $('#loadTextsBtn');
+  var loadInput = $('#loadInput');
+  var downloadBtn = $('#downloadBtn');
+  var libraryNote = $('#libraryNote');
+
+  var pastePanel = $('#pastePanel');
+  var newTitle = $('#newTitle');
+  var newAuthor = $('#newAuthor');
+  var newLang = $('#newLang');
+  var newLines = $('#newLines');
+  var pasteError = $('#pasteError');
+  var saveTextBtn = $('#saveTextBtn');
+  var cancelTextBtn = $('#cancelTextBtn');
+
+  var userSeq = 0;
+
+  function sayKicker(parts) {
+    kickerMain.replaceChildren();
+    parts.filter(Boolean).forEach(function (part, i) {
+      if (i) {
+        var sep = document.createElement('span');
+        sep.className = 'kicker__sep';
+        sep.textContent = '·';
+        kickerMain.appendChild(document.createTextNode(' '));
+        kickerMain.appendChild(sep);
+        kickerMain.appendChild(document.createTextNode(' '));
+      }
+      kickerMain.appendChild(document.createTextNode(part));
+    });
+  }
+
+  function populateLineSelect() {
+    var frag = document.createDocumentFragment();
+    for (var i = 1; i <= CURRENT.total; i++) {
+      var opt = document.createElement('option');
+      opt.value = String(i);
+      opt.textContent = String(i);
+      frag.appendChild(opt);
+    }
+    lineSelect.replaceChildren(frag);
+    lineSelect.value = String(state.line);
+  }
+
+  function applyText(text) {
+    CURRENT = compileText(text);
+    state.line = 1;
+    state.stack = 1;
+    state.recallResult = null;
+    setPeek(false);
+    stopPulse();
+    typedInput.value = '';
+    scoreEl.textContent = 'Nothing checked yet.';
+
+    if (text.builtIn) sayKicker([text.author, text.work, text.section]);
+    else sayKicker([text.author, LANGS[text.lang].label]);
+
+    titleEl.textContent = text.title;
+    standfirstEl.textContent = text.standfirst || DEFAULT_STANDFIRST;
+    kickerMeta.textContent = CURRENT.total + (CURRENT.total === 1 ? ' line' : ' lines') + (text.meter ? ' · ' + text.meter : '');
+    stageLine.textContent = text.stage || '';
+    stageLine.hidden = !text.stage;
+    sourceEl.hidden = !text.builtIn;
+    pulseNote.textContent = text.pulseNote || DEFAULT_PULSE_NOTE;
+    stackTotalEl.textContent = String(CURRENT.total);
+    verifiedTotalEl.textContent = String(CURRENT.total);
+    document.title = text.title + ' — memorisation bench';
+
+    populateLineSelect();
+    updateProgress();
+    syncStackControls();
+    renderVerse();
+    renderTexts();
+  }
+
+  function note(message) {
+    libraryNote.textContent = message;
+  }
+
+  function textFromBody(body) {
+    return String(body).replace(/\r\n?/g, '\n').split('\n');
+  }
+
+  function firstLine(body) {
+    var parts = String(body).split('\n');
+    for (var i = 0; i < parts.length; i++) {
+      if (parts[i].trim()) return parts[i].trim();
+    }
+    return '';
+  }
+
+  function guessLang(sample) {
+    if (/[\u0400-\u04FF]/.test(sample)) return 'ru';
+    if (/[àâçéèêëîïôûùœÀÂÇÉÈÊËÎÏÔÛÙŒ]/.test(sample)) return 'fr';
+    return 'en';
+  }
+
+  function lineCount(text) {
+    return text.lines.filter(function (l) { return String(l).trim(); }).length;
+  }
+
+  function addText(data) {
+    userSeq += 1;
+    var text = {
+      id: 'user-' + userSeq,
+      builtIn: false,
+      title: data.title,
+      author: data.author || '',
+      lang: LANGS[data.lang] ? data.lang : guessLang(data.title + ' ' + data.lines.join(' ')),
+      meter: '',
+      lines: data.lines
+    };
+    LIBRARY.push(text);
+    return text;
+  }
+
+  function storedTexts() {
+    return LIBRARY.filter(function (t) { return !t.builtIn; });
+  }
+
+  function textKey(t) {
+    return t.title + '|' + t.lang + '|' + t.lines.map(function (l) { return String(l).trim(); }).join('\n');
+  }
+
+  function alreadyHere(data) {
+    var key = textKey({ title: data.title, lang: data.lang, lines: data.lines });
+    return storedTexts().some(function (t) { return textKey(t) === key; });
+  }
+
+  function renderTexts() {
+    var frag = document.createDocumentFragment();
+    LIBRARY.forEach(function (t) {
+      var li = document.createElement('li');
+      var btn = document.createElement('button');
+      var count = lineCount(t);
+      btn.type = 'button';
+      btn.className = 'texts__btn';
+      btn.textContent = t.menu || t.title;
+      btn.title = LANGS[t.lang].label + ' · ' + count + (count === 1 ? ' line' : ' lines')
+        + (t.builtIn ? ' · built in' : ' · added');
+      btn.setAttribute('aria-pressed', t.id === CURRENT.text.id ? 'true' : 'false');
+      btn.addEventListener('click', function () { pickText(t); });
+      li.appendChild(btn);
+      frag.appendChild(li);
+    });
+    textList.replaceChildren(frag);
+  }
+
+  function pickText(t) {
+    if (t.id === CURRENT.text.id) return;
+    applyText(t);
+    note('');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  /* --- pasting a text --- */
+
+  function openPaste() {
+    pastePanel.hidden = false;
+    addTextBtn.setAttribute('aria-expanded', 'true');
+    pasteError.hidden = true;
+    pasteError.textContent = '';
+    newTitle.focus();
+  }
+
+  function closePaste() {
+    pastePanel.hidden = true;
+    addTextBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  addTextBtn.addEventListener('click', function () {
+    if (pastePanel.hidden) openPaste();
+    else closePaste();
+  });
+
+  cancelTextBtn.addEventListener('click', closePaste);
+
+  saveTextBtn.addEventListener('click', function () {
+    var body = newLines.value.replace(/\r\n?/g, '\n');
+    if (!body.trim()) {
+      pasteError.textContent = 'Paste the words you want to learn, one line per verse line.';
+      pasteError.hidden = false;
+      newLines.focus();
+      return;
+    }
+    var title = newTitle.value.trim() || firstLine(body) || 'Untitled text';
+    var text = addText({
+      title: title.slice(0, 90),
+      author: newAuthor.value.trim().slice(0, 70),
+      lang: newLang.value,
+      lines: textFromBody(body)
+    });
+    closePaste();
+    newTitle.value = '';
+    newAuthor.value = '';
+    newLines.value = '';
+    newLang.value = 'en';
+    pasteError.hidden = true;
+    applyText(text);
+    note('“' + text.title + '” is in the list — ' + CURRENT.total
+      + (CURRENT.total === 1 ? ' line' : ' lines')
+      + '. Download the page to keep it.');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  });
+
+  /* --- the texts written into the file --- */
+
+  function serializeTexts() {
+    var blocks = storedTexts().map(function (t) {
+      var body = t.lines.join('\n').replace(/<\//g, '<\\/');
+      return '### ' + t.title + ' | ' + (t.author || '') + ' | ' + t.lang + '\n' + body;
+    });
+    if (!blocks.length) return '\n';
+    return '\n' + blocks.join('\n\n') + '\n';
+  }
+
+  function parseTexts(raw) {
+    var found = [];
+    var current = null;
+    String(raw).replace(/\r\n?/g, '\n').split('\n').forEach(function (line) {
+      if (/^###\s+/.test(line)) {
+        var parts = line.replace(/^###\s+/, '').split('|');
+        var lang = (parts[2] || '').trim();
+        current = {
+          title: (parts[0] || '').trim(),
+          author: (parts[1] || '').trim(),
+          lang: LANGS[lang] ? lang : '',
+          lines: []
+        };
+        found.push(current);
+        return;
+      }
+      if (current) current.lines.push(line.replace(/<\\\//g, '</'));
+    });
+
+    return found.filter(function (t) {
+      while (t.lines.length && !t.lines[t.lines.length - 1].trim()) t.lines.pop();
+      while (t.lines.length && !t.lines[0].trim()) t.lines.shift();
+      if (!t.lines.length) return false;
+      t.title = (t.title || firstLine(t.lines.join('\n')) || 'Untitled text').slice(0, 90);
+      t.author = t.author.slice(0, 70);
+      if (!t.lang) t.lang = guessLang(t.title + ' ' + t.lines.join(' '));
+      return true;
+    });
+  }
+
+  function seedFromFile() {
+    var block = $('#textData');
+    if (!block) return;
+    parseTexts(block.textContent).forEach(function (data) {
+      addText({ title: data.title, author: data.author, lang: data.lang, lines: data.lines });
+    });
+  }
+
+  /* --- loading texts back out of a file --- */
+
+  loadTextsBtn.addEventListener('click', function () { loadInput.click(); });
+
+  loadInput.addEventListener('change', function () {
+    var file = loadInput.files && loadInput.files[0];
+    if (!file) return;
+
+    var reader = new FileReader();
+    reader.onload = function () {
+      var raw = String(reader.result || '');
+      loadInput.value = '';
+
+      if (/\.html?$/i.test(file.name) || /^\s*<(!doctype|html)/i.test(raw)) {
+        var doc = new DOMParser().parseFromString(raw, 'text/html');
+        var block = doc.querySelector('#textData');
+        raw = block ? block.textContent : '';
+      }
+
+      var found = parseTexts(raw);
+      if (!found.length) {
+        note('No texts were found in that file. A page saved with texts, or a text file with ### headers, both work.');
+        return;
+      }
+
+      var added = 0;
+      var skipped = 0;
+      var last = null;
+      found.forEach(function (data) {
+        if (alreadyHere(data)) { skipped += 1; return; }
+        last = addText({ title: data.title, author: data.author, lang: data.lang, lines: data.lines });
+        added += 1;
+      });
+
+      if (last) applyText(last);
+      if (!added) {
+        note(found.length === 1
+          ? 'That text is already in the list.'
+          : 'Those texts are already in the list.');
+        return;
+      }
+      note('Loaded ' + added + (added === 1 ? ' text' : ' texts')
+        + (skipped ? ' — ' + skipped + (skipped === 1 ? ' was' : ' were') + ' already here.' : '.'));
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    };
+
+    reader.onerror = function () {
+      loadInput.value = '';
+      note('That file could not be read.');
+    };
+
+    reader.readAsText(file);
+  });
+
+  /* --- a copy of this page with the texts inside it --- */
+
+  function snapshot() {
+    stopPulse();
+    setPeek(false);
+
+    var root = document.documentElement.cloneNode(true);
+    var pick = function (sel) { return root.querySelector(sel); };
+
+    var cleared = ['#verse', '#lineSelect', '#textList', '#typed', '#score', '#libraryNote', '#pasteError', '#newLines'];
+    cleared.forEach(function (sel) {
+      var node = pick(sel);
+      if (node) node.textContent = '';
+    });
+
+    var titleField = pick('#newTitle');
+    if (titleField) titleField.setAttribute('value', '');
+    var authorField = pick('#newAuthor');
+    if (authorField) authorField.setAttribute('value', '');
+
+    var sheetCopy = pick('#sheet');
+    if (sheetCopy) sheetCopy.classList.remove('is-peek', 'show-beats');
+
+    var pasteCopy = pick('#pastePanel');
+    if (pasteCopy) pasteCopy.setAttribute('hidden', '');
+
+    var peekCopy = pick('#peekBtn');
+    if (peekCopy) {
+      peekCopy.setAttribute('hidden', '');
+      peekCopy.setAttribute('aria-pressed', 'false');
+      peekCopy.textContent = 'Show the whole text';
+    }
+
+    var addCopy = pick('#addTextBtn');
+    if (addCopy) addCopy.setAttribute('aria-expanded', 'false');
+
+    var gridCopy = pick('#gridBtn');
+    if (gridCopy) {
+      gridCopy.setAttribute('aria-pressed', 'false');
+      gridCopy.textContent = 'Show the beat grid';
+    }
+
+    var pulseCopy = pick('#pulseBtn');
+    if (pulseCopy) pulseCopy.setAttribute('aria-pressed', 'false');
+    var pulseLabelCopy = pick('#pulseLabel');
+    if (pulseLabelCopy) pulseLabelCopy.textContent = 'Start pulse';
+
+    var barCopy = pick('#verifiedBar');
+    if (barCopy) barCopy.removeAttribute('style');
+
+    var hintCopy = pick('#hint');
+    if (hintCopy) hintCopy.textContent = HINTS.read;
+
+    var langCopy = pick('#newLang');
+    if (langCopy) {
+      Array.prototype.forEach.call(langCopy.querySelectorAll('option'), function (opt) {
+        opt.removeAttribute('selected');
+      });
+    }
+
+    Array.prototype.forEach.call(root.querySelectorAll('.modes button'), function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-mode') === 'read' ? 'true' : 'false');
+    });
+
+    Array.prototype.forEach.call(root.querySelectorAll('.panel'), function (panel) {
+      panel.setAttribute('hidden', '');
+    });
+
+    Array.prototype.forEach.call(root.querySelectorAll('.segmented button'), function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-level') === '50' ? 'true' : 'false');
+    });
+
+    var dataCopy = pick('#textData');
+    if (dataCopy) dataCopy.textContent = serializeTexts();
+
+    return '<!DOCTYPE html>\n' + root.outerHTML;
+  }
+
+  downloadBtn.addEventListener('click', function () {
+    var count = storedTexts().length;
+    var html = snapshot();
+    var blob = new Blob([html], { type: 'text/html' });
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement('a');
+    link.href = url;
+    link.download = 'memorisation-bench.html';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    note(count
+      ? 'Saved a copy with ' + count + (count === 1 ? ' text' : ' texts') + ' inside. Open that copy and the list is already there; Load texts brings them into another copy.'
+      : 'Saved a clean copy. Paste a text first to keep one in the file.');
+  });
+
+  seedFromFile();
+  applyText(CURRENT.text);
+  setMode('read');
+})();
+
+</script>
+</body>
+</html>
